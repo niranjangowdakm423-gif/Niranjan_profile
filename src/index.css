@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #efefef;
+  --bg-secondary: #e5e5e7;
+  --text-primary: #0b0b0d;
+  --text-secondary: #52525b;
+  --accent: #ff5c8a;
+  --accent-soft: #ff98a2;
+  --accent-glow: rgba(255, 92, 138, 0.22);
+  --card-bg: rgba(252, 252, 254, 0.96);
+  --card-bg-hover: rgba(255, 255, 255, 0.99);
+  --card-border: rgba(255, 92, 138, 0.34);
+  --card-border-strong: rgba(255, 92, 138, 0.78);
+  --grid-line: rgba(11, 11, 13, 0.06);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #07070a;
+  --bg-secondary: #101016;
+  --text-primary: #f4f4f6;
+  --text-secondary: #9898a6;
+  --accent: #ff4d8d;
+  --accent-soft: #ff7aa8;
+  --accent-glow: rgba(255, 77, 141, 0.28);
+  --card-bg: rgba(13, 13, 19, 0.96);
+  --card-bg-hover: rgba(20, 20, 30, 0.99);
+  --card-border: rgba(255, 77, 141, 0.26);
+  --card-border-strong: rgba(255, 77, 141, 0.7);
+  --grid-line: rgba(255, 255, 255, 0.055);
+  --surface-glass: rgba(14, 14, 20, 0.68);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: "Syne", "Space Grotesk", sans-serif;
+}
+
+.font-grotesk {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Soft ambient studio pink glow like lenis.dev */
+.studio-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 80% 82%, var(--accent-glow) 0%, transparent 65%),
+    radial-gradient(45% 40% at 15% 18%, rgba(255, 152, 162, 0.14) 0%, transparent 60%);
+  transition: opacity 0.5s ease;
+}
+
+.studio-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 35%, transparent 100%);
+}
+
+/* Frosted Glass Card (Lenis.dev inspired) */
+.lenis-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    -16px 18px 42px -18px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+[data-theme="dark"] .lenis-card {
+  box-shadow:
+    0 28px 70px -20px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lenis-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-strong);
+  box-shadow:
+    0 32px 80px -22px rgba(255, 92, 138, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+/* Custom Range Slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--grid-line);
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
