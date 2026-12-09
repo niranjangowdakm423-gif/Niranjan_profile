@@ -1,5 +1,6 @@
 # Niranjan Gowda — Interactive Portfolio
 #**yo visit**  https://niranjan-profile.vercel.app/
+
 Interactive developer portfolio built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, **Lenis** smooth scrolling, **GSAP ScrollTrigger**, and **Three.js** WebGL.
 
 ## Features
